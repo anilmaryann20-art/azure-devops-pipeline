@@ -5,7 +5,7 @@
 
         parameters{
             choice(
-                name:'Deploy_ENV',
+                name:'DEPLOY_ENV',
                 choices:['dev','staging','production'],
                 description:'Select an env'
             )
@@ -24,7 +24,7 @@
 
         }
         environment{
-            APP_NAME=devops-prep
+            APP_NAME = 'devops-prep'
         }
         stages{
             stage('Source'){
@@ -43,11 +43,21 @@
 
             stage('Test'){
                 when{
-                    expression {params.RUN_TESTS == true}
+                    expression {params.RUN_TESTS}
 
                 }
-                steps{
-                    runTests()
+                parallel {
+                    stage('Unit Tests') {
+                        steps {
+                            runTests()
+                        }
+                     }
+
+                    stage('Integration Tests') {
+                        steps {
+                            bat 'echo Running integration tests'
+                        }
+                    }
 
                 }
             }
