@@ -65,7 +65,6 @@
             stage('Security Scan'){
                 steps{
                     securityScan()
-                    exit 1
                 }
             }
             stage('Deploy'){
